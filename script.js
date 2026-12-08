@@ -51,6 +51,34 @@ function openModal(html){
 
 window.openModal = openModal;
 
+window.galleryImages = [];
+window.galleryIndex = 0;
+
+window.galleryShow = function() {
+  const img = document.querySelector(".gallery-image");
+  const counter = document.querySelector(".gallery-counter");
+
+  if (!img) return;
+
+  img.src = window.galleryImages[window.galleryIndex];
+  counter.innerText = `${window.galleryIndex + 1} / ${window.galleryImages.length}`;
+};
+
+window.galleryPrev = function(event) {
+  window.galleryIndex =
+    (window.galleryIndex - 1 + window.galleryImages.length) % window.galleryImages.length;
+
+  window.galleryShow();
+};
+
+window.galleryNext = function(event) {
+  window.galleryIndex =
+    (window.galleryIndex + 1) % window.galleryImages.length;
+
+  window.galleryShow();
+};
+
+
 /* DATA */
 
 const servicesGrid = document.getElementById("servicesGrid");
@@ -72,23 +100,42 @@ function render(){
   document.querySelectorAll("[data-i18n='cases']")[0].innerText = t.cases;
   document.querySelectorAll("[data-i18n='contact']")[0].innerText = t.contact;
 
-  /* SERVICES */
 
-  servicesGrid.innerHTML = "";
-  SERVICES.forEach(s => {
-    const d = document.createElement("div");
-    d.className = "card";
+/* SERVICES */
 
-    d.innerHTML = `
-      <img src="${s.image}">
-      <h3>${s.title}</h3>
+servicesGrid.innerHTML = "";
+
+SERVICES.forEach(s => {
+  const d = document.createElement("div");
+  d.className = "card";
+
+  d.innerHTML = `
+    <img src="${s.image}">
+    <h3>${s.title}</h3>
+    <p>${s.text}</p>
+  `;
+
+  d.onclick = () => {
+    const images = s.images || [s.image];
+
+    openModal(`
+      <div class="gallery">
+        <button class="gallery-prev" onclick="event.stopPropagation(); galleryPrev(event)">❮</button>
+        <img class="gallery-image" src="${images[0]}">
+        <button class="gallery-next" onclick="event.stopPropagation(); galleryNext(event)">❯</button>
+      </div>
+      <h2>${s.title}</h2>
       <p>${s.text}</p>
-    `;
+      <div class="gallery-counter">1 / ${images.length}</div>
+    `);
 
-    d.onclick = () => openModal(`<img src="${s.image}"><h2>${s.title}</h2><p>${s.text}</p>`);
+    window.galleryImages = images;
+    window.galleryIndex = 0;
+  };
 
-    servicesGrid.appendChild(d);
-  });
+  servicesGrid.appendChild(d);
+});
+
 
   /* PROCESS */
 

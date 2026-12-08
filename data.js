@@ -42,10 +42,20 @@ const LANG = {
 
 const SERVICES = [
   {
-    title: "Conceptual Architecture",
-    text: "Spatial logic and structural systems.",
-    image: "images/services/service-1.jpg"
-  },
+  title: "Conceptual Architecture",
+  text: "Spatial logic and structural systems.",
+  image: "images/services/service-1.jpg",
+  images: [
+  "images/services/service-1.jpg",
+  "images/services/service-1-2.jpg",
+  "images/services/service-1-3.jpg",
+  "images/services/service-1-4.jpg",
+  "images/services/service-1-5.jpg",
+  "images/services/service-1-6.jpg",
+  "images/services/service-1-7.jpg",
+  "images/services/service-1-8.jpg"
+]
+},
   {
     title: "Digital Reconstruction",
     text: "3D environments and spatial modeling.",
